@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OpportunitySearch PR</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B1730">
+<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="stylesheet" href="leaflet/leaflet.css"><link rel="stylesheet" href="app.css">
+</head><body>
+<main id="gate" hidden>
+<div class="marca"><img src="logo.svg" alt="" width="64" height="64"><div>Opportunity<span>Search PR</span></div></div>
+<form id="f"><h1>Acceso restringido</h1><p>Entre con su usuario y su contraseña.</p>
+<div><label for="u">Usuario</label><input id="u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+<div><label for="p">Contraseña</label><input id="p" type="password" autocomplete="current-password" required></div>
+<label class="ver"><input type="checkbox" id="sh">Mostrar contraseña</label>
+<p id="e" role="alert" hidden></p>
+<button id="go">Entrar</button></form>
+<p class="volver"><a href="../">← Todas las plataformas</a></p>
+</main>
+<div id="app" hidden>
+<header><img src="logo.svg" alt="" width="34" height="34"><h1>Opportunity<span>Search PR</span></h1><p id="act"></p><button id="salir" type="button">Salir</button></header>
+<div id="mapa" aria-label="Mapa de zonas de oportunidad 2027"></div>
+<section id="panel" aria-label="Proyectos">
+<div id="filtros">
+<input id="q" type="search" placeholder="Buscar proyecto, dueño o catastro" aria-label="Buscar proyecto, dueño o catastro">
+<select id="fm" aria-label="Municipio"></select>
+<select id="fp" aria-label="Prioridad"></select>
+<select id="fc" aria-label="Contacto"></select>
+</div>
+<div id="cont" tabindex="-1" aria-live="polite"></div>
+</section>
+</div>
+<script src="leaflet/leaflet.js"></script><script src="acceso.js"></script><script src="app.js"></script>
+</body></html>
