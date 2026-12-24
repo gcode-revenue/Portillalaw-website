@@ -38,9 +38,9 @@ function verZona(g,ab){vista={t:"zona",g:g,abiertos:ab};pintar(true);var k=capas
 function crear(){
  mapa=L.map("mapa",{zoomControl:false,minZoom:7,zoomSnap:.5,maxBounds:[[17,-68.6],[19.3,-64.6]]});L.control.zoom({position:"topright",zoomInTitle:"Acercar",zoomOutTitle:"Alejar"}).addTo(mapa);
  var calles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}),
- sat=L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:16,attribution:"USGS The National Map"});
+ sat=L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:16,attribution:"USGS The National Map"});
  calles.addTo(mapa);var fondo=L.control({position:"topright"});fondo.onAdd=function(){var b=L.DomUtil.create("button","fondo");b.type="button";b.textContent="Satélite";L.DomEvent.disableClickPropagation(b);
-  b.onclick=function(){var s=mapa.hasLayer(sat);mapa.removeLayer(s?sat:calles);mapa.addLayer(s?calles:sat);b.textContent=s?"Satélite":"Calles"};return b};fondo.addTo(mapa);
+  b.onclick=function(){var s=mapa.hasLayer(sat);if(s)mapa.removeLayer(sat);else sat.addTo(mapa).bringToFront();b.textContent=s?"Satélite":"Calles"};return b};fondo.addTo(mapa);
  mapa.on("zoomend",function(){if(capaP)capaP.eachLayer(function(c){c.setRadius(radio(c.options._n))})});
  mapa.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
  mapa.createPane("puntos").style.zIndex=450;capaP=L.layerGroup().addTo(mapa);
